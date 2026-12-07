@@ -1,0 +1,254 @@
+/* The Keeper's Lantern — painted lamp-room scene, dialogue bar and satchel strip. */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: #0a0f1c;
+  height: 100%;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #f2e7c9;
+}
+
+#stage {
+  position: relative;
+  width: 1280px;
+  height: 800px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #0d1b3e;
+  user-select: none;
+}
+
+#scene { display: block; width: 1280px; height: 800px; }
+
+/* ---------- hotspots ---------- */
+
+.hotspot {
+  fill: rgba(255, 217, 122, 0);
+  stroke: rgba(255, 217, 122, 0);
+  stroke-width: 3;
+  cursor: pointer;
+  transition: fill 0.15s ease, stroke 0.15s ease;
+}
+.hotspot:hover, .hotspot:focus-visible, .hotspot.keyboard-focus {
+  fill: rgba(255, 217, 122, 0.10);
+  stroke: rgba(255, 217, 122, 0.85);
+  outline: none;
+}
+.hotspot:active { fill: rgba(255, 217, 122, 0.2); }
+
+.ring { animation: ring-pulse 2.4s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+@keyframes ring-pulse {
+  0%, 100% { opacity: 0.28; transform: scale(1); }
+  50% { opacity: 0.65; transform: scale(1.04); }
+}
+
+/* ---------- Mira walking ---------- */
+
+#mira { transition: transform 1.1s ease-in-out; }
+#mira.walking #mira-walk { animation: walk-bob 0.32s ease-in-out infinite alternate; }
+@keyframes walk-bob {
+  from { transform: translateY(0); }
+  to { transform: translateY(-7px); }
+}
+
+/* ---------- lamp states ---------- */
+
+#lamp-halo { transition: opacity 1.2s ease; }
+#stage.lamp-lit #lamp-halo { opacity: 0.9; }
+#lamp-flame { transition: opacity 0.6s ease; }
+#stage.lamp-lit #lamp-flame { opacity: 1; }
+#lamp-beam { transition: opacity 1.4s ease; }
+#stage.lamp-lit #lamp-beam { opacity: 0.85; animation: beam-sweep 9s ease-in-out infinite alternate; transform-origin: 640px 330px; }
+@keyframes beam-sweep {
+  from { transform: rotate(-9deg); }
+  to { transform: rotate(7deg); }
+}
+
+/* ---------- chest states ---------- */
+
+#chest-glow { transition: opacity 1s ease; }
+#stage.chest-open #chest-glow { opacity: 1; }
+#chest-lock { transition: opacity 0.4s ease; }
+#stage.chest-open #chest-lock { opacity: 0; }
+#chest-lid { transition: transform 0.6s ease; transform-origin: 906px 520px; }
+#stage.chest-open #chest-lid { transform: rotate(-24deg); }
+
+/* dawn lightening once the lamp is lit */
+#stage.lamp-lit #win-left path:first-child,
+#stage.lamp-lit #win-mid path:first-child,
+#stage.lamp-lit #win-right path:first-child { fill: url(#skyDawn); }
+
+/* ---------- top bar ---------- */
+
+#topbar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: linear-gradient(to bottom, rgba(10, 15, 28, 0.85), rgba(10, 15, 28, 0));
+  pointer-events: none;
+}
+#title-block h1 {
+  font-size: 30px;
+  letter-spacing: 1px;
+  color: #ffe9a8;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+#title-block p {
+  font-size: 14px;
+  font-style: italic;
+  color: #d8c9a3;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+#objective {
+  max-width: 360px;
+  text-align: right;
+  font-size: 15px;
+  font-style: italic;
+  color: #ffe9a8;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  padding-top: 6px;
+}
+#mute-btn {
+  pointer-events: auto;
+  width: 40px; height: 40px;
+  margin-left: 16px;
+  border: 1px solid rgba(255, 233, 168, 0.6);
+  border-radius: 50%;
+  background: rgba(10, 15, 28, 0.6);
+  color: #ffe9a8;
+  font-size: 18px;
+  cursor: pointer;
+}
+#mute-btn:hover { background: rgba(255, 233, 168, 0.25); }
+#mute-btn.muted { color: #8a7f63; text-decoration: line-through; }
+
+/* ---------- hover label ---------- */
+
+#hover-label {
+  position: absolute;
+  pointer-events: none;
+  padding: 6px 12px;
+  border-radius: 16px;
+  background: rgba(20, 14, 8, 0.92);
+  border: 1px solid #c9a35c;
+  color: #ffe9a8;
+  font-size: 15px;
+  font-style: italic;
+  white-space: nowrap;
+  transform: translate(-50%, -130%);
+  z-index: 5;
+}
+
+/* ---------- dialogue bar ---------- */
+
+#dialogue-bar {
+  position: absolute;
+  left: 40px; right: 40px; bottom: 100px;
+  min-height: 78px;
+  padding: 12px 22px 10px;
+  background: rgba(16, 11, 6, 0.88);
+  border: 1px solid rgba(201, 163, 92, 0.65);
+  border-radius: 10px;
+  cursor: pointer;
+}
+#speaker {
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #e8c268;
+}
+#dialogue-text {
+  font-size: 19px;
+  line-height: 1.45;
+  color: #f7efda;
+  margin-top: 2px;
+}
+#dialogue-hint {
+  position: absolute;
+  right: 16px; bottom: 6px;
+  font-size: 11px;
+  font-style: italic;
+  color: #a89878;
+}
+
+/* ---------- inventory strip ---------- */
+
+#inventory-bar {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 88px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 24px;
+  background: rgba(12, 9, 5, 0.92);
+  border-top: 1px solid rgba(201, 163, 92, 0.55);
+}
+#inventory-label {
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #c9a35c;
+}
+#inventory-slots { display: flex; gap: 10px; }
+.inv-slot {
+  width: 62px; height: 62px;
+  border: 1px solid rgba(201, 163, 92, 0.45);
+  border-radius: 8px;
+  background: rgba(255, 233, 168, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+}
+.inv-slot.empty { cursor: default; opacity: 0.5; }
+.inv-slot .inv-icon { font-size: 26px; line-height: 1; }
+.inv-slot .inv-name { font-size: 10px; color: #d8c9a3; margin-top: 3px; text-align: center; }
+.inv-slot.selected {
+  border-color: #ffd97a;
+  box-shadow: 0 0 0 2px rgba(255, 217, 122, 0.5);
+  background: rgba(255, 217, 122, 0.16);
+}
+.inv-slot:hover:not(.empty) { background: rgba(255, 217, 122, 0.14); }
+#moves-label {
+  margin-left: auto;
+  font-size: 13px;
+  font-style: italic;
+  color: #a89878;
+}
+
+/* ---------- win banner ---------- */
+
+#win-banner {
+  position: absolute;
+  top: 34%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 560px;
+  padding: 28px 32px;
+  text-align: center;
+  background: rgba(16, 11, 6, 0.94);
+  border: 1px solid #e8c268;
+  border-radius: 12px;
+  box-shadow: 0 12px 60px rgba(0, 0, 0, 0.7);
+  z-index: 6;
+}
+#win-title { font-size: 32px; color: #ffe9a8; }
+#win-text { font-size: 17px; font-style: italic; color: #d8c9a3; margin-top: 8px; }
+#play-again {
+  margin-top: 18px;
+  padding: 10px 22px;
+  border: 1px solid #e8c268;
+  border-radius: 24px;
+  background: #a33327;
+  color: #fff3d6;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  cursor: pointer;
+}
+#play-again:hover { background: #c04536; }

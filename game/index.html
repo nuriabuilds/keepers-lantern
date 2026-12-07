@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Keeper's Lantern — a point and click game</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="stage" class="lamp-dark">
+  <svg id="scene" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid meet" role="img"
+       aria-label="The lamp room of a lighthouse at dusk. Mira, the new keeper, stands beside the great unlit lamp.">
+    <defs>
+      <linearGradient id="skyNight" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0d1b3e"/>
+        <stop offset="0.55" stop-color="#1d3a5f"/>
+        <stop offset="0.85" stop-color="#7a5a63"/>
+        <stop offset="1" stop-color="#c98a4b"/>
+      </linearGradient>
+      <linearGradient id="skyDawn" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#274b7a"/>
+        <stop offset="0.55" stop-color="#4d7a9e"/>
+        <stop offset="0.85" stop-color="#c99a5b"/>
+        <stop offset="1" stop-color="#f2c078"/>
+      </linearGradient>
+      <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#274b6b"/>
+        <stop offset="1" stop-color="#0e2237"/>
+      </linearGradient>
+      <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3a2c22"/>
+        <stop offset="1" stop-color="#241a13"/>
+      </linearGradient>
+      <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#5a3d26"/>
+        <stop offset="1" stop-color="#33200f"/>
+      </linearGradient>
+      <linearGradient id="brassGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#8a6a2f"/>
+        <stop offset="0.5" stop-color="#e8c268"/>
+        <stop offset="1" stop-color="#8a6a2f"/>
+      </linearGradient>
+      <linearGradient id="glassDark" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2a3442"/>
+        <stop offset="1" stop-color="#121a26"/>
+      </linearGradient>
+      <radialGradient id="lampGlow" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stop-color="#ffd97a" stop-opacity="0.95"/>
+        <stop offset="0.45" stop-color="#ffb347" stop-opacity="0.45"/>
+        <stop offset="1" stop-color="#ffb347" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#ffe9a8" stop-opacity="0.85"/>
+        <stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="dressGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2e6f6a"/>
+        <stop offset="1" stop-color="#1d4a46"/>
+      </linearGradient>
+      <linearGradient id="coatGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#33415e"/>
+        <stop offset="1" stop-color="#1d2740"/>
+      </linearGradient>
+      <radialGradient id="moonGlow" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stop-color="#fff8dc" stop-opacity="0.9"/>
+        <stop offset="0.6" stop-color="#fff8dc" stop-opacity="0.25"/>
+        <stop offset="1" stop-color="#fff8dc" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+
+    <!-- ======== back wall ======== -->
+    <rect x="0" y="0" width="1280" height="620" fill="url(#wallGrad)"/>
+    <g stroke="#4a3626" stroke-width="2" opacity="0.7">
+      <line x1="0" y1="150" x2="1280" y2="150"/><line x1="0" y1="300" x2="1280" y2="300"/>
+      <line x1="0" y1="450" x2="1280" y2="450"/><line x1="0" y1="580" x2="1280" y2="580"/>
+    </g>
+    <rect x="0" y="0" width="1280" height="26" fill="#1a120b"/>
+    <g fill="#c9a35c" opacity="0.9">
+      <rect x="30" y="8" width="60" height="8" rx="4"/><rect x="610" y="8" width="60" height="8" rx="4"/>
+      <rect x="1190" y="8" width="60" height="8" rx="4"/>
+    </g>
+
+    <!-- ======== arched windows (sky, sea, ships) ======== -->
+    <g id="windows">
+      <g class="window" id="win-left">
+        <path d="M110 420 L110 180 A100 100 0 0 1 310 180 L310 420 Z" fill="url(#skyNight)"/>
+        <path d="M110 340 L310 340 L310 420 L110 420 Z" fill="url(#seaGrad)"/>
+        <path d="M120 360 q30 -8 60 0 t60 0 t60 0 t50 0" stroke="#5f8fb0" stroke-width="3" fill="none" opacity="0.7"/>
+        <g fill="#fff8dc"><circle cx="150" cy="130" r="2"/><circle cx="220" cy="100" r="2.4"/><circle cx="270" cy="150" r="1.8"/><circle cx="190" cy="170" r="1.6"/></g>
+        <g transform="translate(200 352)"><rect x="-16" y="-8" width="32" height="8" fill="#1c2733"/><rect x="-2" y="-20" width="4" height="12" fill="#1c2733"/><circle cx="-10" cy="-4" r="2" fill="#ffd97a"/><circle cx="10" cy="-4" r="2" fill="#ffd97a"/></g>
+        <path d="M110 420 L110 180 A100 100 0 0 1 310 180 L310 420 Z" fill="none" stroke="#6b4a2a" stroke-width="10"/>
+        <line x1="210" y1="86" x2="210" y2="420" stroke="#6b4a2a" stroke-width="6"/>
+      </g>
+      <g class="window" id="win-mid">
+        <path d="M520 420 L520 180 A100 100 0 0 1 720 180 L720 420 Z" fill="url(#skyNight)"/>
+        <path d="M520 340 L720 340 L720 420 L520 420 Z" fill="url(#seaGrad)"/>
+        <path d="M530 360 q30 -8 60 0 t60 0 t60 0" stroke="#5f8fb0" stroke-width="3" fill="none" opacity="0.7"/>
+        <path d="M540 392 q40 -6 80 0 t80 0" stroke="#4a7594" stroke-width="3" fill="none" opacity="0.6"/>
+        <g fill="#fff8dc"><circle cx="560" cy="120" r="2"/><circle cx="680" cy="140" r="2.2"/><circle cx="640" cy="100" r="1.7"/></g>
+        <g transform="translate(620 356)"><rect x="-20" y="-10" width="40" height="10" fill="#1c2733"/><rect x="-2" y="-26" width="4" height="16" fill="#1c2733"/><circle cx="-12" cy="-5" r="2" fill="#ffd97a"/><circle cx="12" cy="-5" r="2" fill="#ffd97a"/></g>
+        <path d="M520 420 L520 180 A100 100 0 0 1 720 180 L720 420 Z" fill="none" stroke="#6b4a2a" stroke-width="10"/>
+        <line x1="620" y1="86" x2="620" y2="420" stroke="#6b4a2a" stroke-width="6"/>
+      </g>
+      <g class="window" id="win-right">
+        <path d="M950 420 L950 180 A100 100 0 0 1 1150 180 L1150 420 Z" fill="url(#skyNight)"/>
+        <path d="M950 340 L1150 340 L1150 420 L950 420 Z" fill="url(#seaGrad)"/>
+        <path d="M960 360 q30 -8 60 0 t60 0 t60 0" stroke="#5f8fb0" stroke-width="3" fill="none" opacity="0.7"/>
+        <circle cx="1100" cy="140" r="46" fill="url(#moonGlow)"/>
+        <circle cx="1100" cy="140" r="26" fill="#f7ead0"/>
+        <circle cx="1092" cy="132" r="5" fill="#e2d3ae"/><circle cx="1110" cy="150" r="4" fill="#e2d3ae"/>
+        <path d="M1075 340 L1125 340 L1120 420 L1080 420 Z" fill="#ffd97a" opacity="0.18"/>
+        <g transform="translate(1030 356)"><rect x="-16" y="-8" width="32" height="8" fill="#1c2733"/><rect x="-2" y="-20" width="4" height="12" fill="#1c2733"/><circle cx="-10" cy="-4" r="2" fill="#ffd97a"/><circle cx="10" cy="-4" r="2" fill="#ffd97a"/></g>
+        <path d="M950 420 L950 180 A100 100 0 0 1 1150 180 L1150 420 Z" fill="none" stroke="#6b4a2a" stroke-width="10"/>
+        <line x1="1050" y1="86" x2="1050" y2="420" stroke="#6b4a2a" stroke-width="6"/>
+      </g>
+    </g>
+
+    <!-- ======== floor ======== -->
+    <rect x="0" y="600" width="1280" height="200" fill="url(#floorGrad)"/>
+    <g stroke="#2a1a0c" stroke-width="2" opacity="0.8">
+      <line x1="0" y1="640" x2="1280" y2="640"/><line x1="0" y1="690" x2="1280" y2="690"/><line x1="0" y1="745" x2="1280" y2="745"/>
+      <line x1="320" y1="600" x2="300" y2="800"/><line x1="640" y1="600" x2="640" y2="800"/><line x1="960" y1="600" x2="980" y2="800"/>
+    </g>
+    <ellipse cx="640" cy="640" rx="330" ry="26" fill="#000" opacity="0.25"/>
+
+    <!-- ======== coat hook (left wall) ======== -->
+    <g id="coat-art">
+      <circle cx="86" cy="216" r="7" fill="#c9a35c"/>
+      <path d="M86 216 L86 240" stroke="#c9a35c" stroke-width="6"/>
+      <path d="M58 250 Q86 232 114 250 L122 420 Q114 436 86 436 Q58 436 50 420 Z" fill="url(#coatGrad)"/>
+      <path d="M70 250 L86 300 L102 250" fill="#1d2740"/>
+      <circle cx="86" cy="262" r="4" fill="#c9a35c"/><circle cx="86" cy="300" r="4" fill="#c9a35c"/>
+      <path d="M56 262 Q40 330 52 400" stroke="#1d2740" stroke-width="14" fill="none" stroke-linecap="round"/>
+      <path d="M116 262 Q132 330 120 400" stroke="#1d2740" stroke-width="14" fill="none" stroke-linecap="round"/>
+      <path d="M62 236 Q86 218 110 236 L106 252 Q86 240 66 252 Z" fill="#8a5a2e"/>
+    </g>
+
+    <!-- ======== wooden table with matchbox ======== -->
+    <g id="table-art">
+      <rect x="176" y="486" width="220" height="16" rx="4" fill="#6b4a2a"/>
+      <rect x="188" y="502" width="14" height="118" fill="#4a3018"/>
+      <rect x="370" y="502" width="14" height="118" fill="#4a3018"/>
+      <rect x="196" y="560" width="180" height="12" fill="#4a3018"/>
+      <g id="matchbox-art">
+        <rect x="238" y="458" width="52" height="28" rx="3" fill="#a33327"/>
+        <rect x="238" y="458" width="52" height="8" rx="3" fill="#c9a35c"/>
+        <text x="264" y="479" font-size="11" fill="#fff3d6" text-anchor="middle" font-family="Georgia, serif">MATCHES</text>
+      </g>
+      <g><rect x="312" y="462" width="46" height="24" rx="2" fill="#7a4a2e"/><rect x="318" y="452" width="34" height="10" rx="2" fill="#e8dcc0"/></g>
+      <path d="M200 486 q40 -6 80 0" stroke="#2a1a0c" stroke-width="2" fill="none" opacity="0.5"/>
+    </g>
+
+    <!-- ======== sea chest (right) ======== -->
+    <g id="chest-art">
+      <g id="chest-lid">
+        <path d="M906 560 L906 520 Q906 492 960 492 L1050 492 Q1104 492 1104 520 L1104 560 Z" fill="#5a3d26"/>
+        <path d="M906 520 Q906 492 960 492 L1050 492 Q1104 492 1104 520" fill="none" stroke="#3a2812" stroke-width="3"/>
+      </g>
+      <rect x="906" y="560" width="198" height="86" fill="#6b4a2a"/>
+      <rect x="906" y="560" width="198" height="10" fill="#4a3018"/>
+      <g fill="#c9a35c"><rect x="930" y="492" width="12" height="154"/><rect x="986" y="492" width="12" height="154"/><rect x="1042" y="492" width="12" height="154"/></g>
+      <g id="chest-lock">
+        <rect x="988" y="540" width="34" height="30" rx="4" fill="#3a3a3a" stroke="#c9a35c" stroke-width="2"/>
+        <path d="M994 540 a11 11 0 0 1 22 0" fill="none" stroke="#c9a35c" stroke-width="4"/>
+        <circle cx="1005" cy="556" r="3.5" fill="#c9a35c"/>
+      </g>
+      <g id="chest-glow" opacity="0">
+        <rect x="916" y="500" width="178" height="60" fill="#ffd97a" opacity="0.35"/>
+      </g>
+    </g>
+
+    <!-- ======== cat Sable on the right sill ======== -->
+    <g id="cat-art">
+      <ellipse cx="1010" cy="424" rx="52" ry="12" fill="#000" opacity="0.3"/>
+      <path d="M968 420 Q962 388 984 378 Q1000 368 1022 376 Q1044 384 1042 408 Q1040 420 1028 420 Z" fill="#c97b2e"/>
+      <path d="M978 380 L974 360 L988 372 Z" fill="#c97b2e"/>
+      <path d="M1000 374 L1002 354 L1014 368 Z" fill="#c97b2e"/>
+      <path d="M980 366 L978 356 L986 362 Z" fill="#f2c078"/>
+      <path d="M1002 360 L1004 352 L1010 360 Z" fill="#f2c078"/>
+      <circle cx="990" cy="392" r="2.4" fill="#1d2740"/><circle cx="1012" cy="392" r="2.4" fill="#1d2740"/>
+      <path d="M1001 398 q4 4 8 0" stroke="#7a3a10" stroke-width="2" fill="none"/>
+      <path d="M1040 410 Q1068 404 1072 384" stroke="#c97b2e" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <path d="M984 404 q10 6 22 2 M984 410 q10 6 22 2" stroke="#f2c078" stroke-width="2" fill="none" opacity="0.7"/>
+    </g>
+
+    <!-- ======== the great lamp (focal point) ======== -->
+    <g id="lamp-art">
+      <circle id="lamp-halo" cx="640" cy="330" r="190" fill="url(#lampGlow)" opacity="0"/>
+      <g id="lamp-beam" opacity="0">
+        <polygon points="640,330 120,140 120,300" fill="url(#beamGrad)"/>
+        <polygon points="640,330 120,330 120,420" fill="url(#beamGrad)" opacity="0.7"/>
+      </g>
+      <rect x="596" y="560" width="88" height="30" rx="4" fill="#3a2c22"/>
+      <rect x="586" y="586" width="108" height="16" rx="4" fill="#2a2018"/>
+      <path d="M606 560 L612 470 L668 470 L674 560 Z" fill="url(#brassGrad)"/>
+      <g id="lamp-glass">
+        <path d="M600 470 L600 330 Q600 300 640 300 Q680 300 680 330 L680 470 Z" fill="url(#glassDark)" stroke="#c9a35c" stroke-width="5"/>
+        <line x1="640" y1="300" x2="640" y2="470" stroke="#c9a35c" stroke-width="3" opacity="0.6"/>
+        <line x1="614" y1="330" x2="666" y2="330" stroke="#c9a35c" stroke-width="2" opacity="0.4"/>
+        <g id="lamp-flame" opacity="0">
+          <path d="M640 452 Q622 420 640 386 Q658 420 640 452 Z" fill="#ffcf5c"/>
+          <path d="M640 448 Q630 428 640 408 Q650 428 640 448 Z" fill="#fff3d6"/>
+        </g>
+      </g>
+      <path d="M596 300 L684 300 L668 268 L612 268 Z" fill="url(#brassGrad)"/>
+      <circle cx="640" cy="256" r="10" fill="#c9a35c"/>
+      <path d="M640 246 L640 236" stroke="#c9a35c" stroke-width="5"/>
+    </g>
+
+    <!-- ======== Mira, the keeper ======== -->
+    <g id="mira" transform="translate(470 0)">
+      <ellipse cx="40" cy="636" rx="46" ry="10" fill="#000" opacity="0.3"/>
+      <g id="mira-walk">
+        <path d="M14 636 L22 560 L58 560 L66 636 Z" fill="#1d4a46"/>
+        <path d="M10 636 L24 636 L22 600 L12 600 Z" fill="#241a13"/>
+        <path d="M56 636 L70 636 L68 600 L58 600 Z" fill="#241a13"/>
+        <path d="M22 560 Q18 500 28 470 L52 470 Q62 500 58 560 Z" fill="url(#dressGrad)"/>
+        <path d="M28 470 Q40 462 52 470 L50 486 Q40 480 30 486 Z" fill="#e8dcc0"/>
+        <path d="M26 480 Q14 520 20 548" stroke="#2e6f6a" stroke-width="11" fill="none" stroke-linecap="round"/>
+        <path d="M54 480 Q66 520 60 548" stroke="#2e6f6a" stroke-width="11" fill="none" stroke-linecap="round"/>
+        <circle cx="40" cy="448" r="17" fill="#e8c39a"/>
+        <path d="M23 448 Q22 424 40 422 Q58 424 57 448 Q57 436 48 432 Q40 428 32 432 Q23 436 23 448 Z" fill="#2a1a12"/>
+        <circle cx="48" cy="420" r="7" fill="#2a1a12"/>
+        <path d="M30 452 Q40 458 50 452" stroke="#8a5a2e" stroke-width="2" fill="none"/>
+        <path d="M24 462 Q40 472 56 462 L58 480 Q40 492 22 480 Z" fill="#a33327"/>
+        <path d="M56 466 Q74 470 78 486 L58 484 Q62 474 56 466 Z" fill="#a33327"/>
+      </g>
+    </g>
+
+    <!-- ======== hotspot overlays (invisible until hovered) ======== -->
+    <g id="hotspots">
+      <rect class="hotspot" data-hotspot="table" x="170" y="440" width="230" height="190" rx="12"/>
+      <rect class="hotspot" data-hotspot="coat" x="40" y="200" width="120" height="250" rx="12"/>
+      <rect class="hotspot" data-hotspot="chest" x="890" y="480" width="230" height="170" rx="12"/>
+      <rect class="hotspot" data-hotspot="lamp" x="570" y="230" width="150" height="380" rx="12"/>
+      <rect class="hotspot" data-hotspot="cat" x="950" y="350" width="140" height="90" rx="12"/>
+      <rect class="hotspot" data-hotspot="window" x="510" y="80" width="220" height="340" rx="12"/>
+    </g>
+    <g id="hotspot-rings" fill="none" stroke="#ffd97a" stroke-width="3">
+      <circle class="ring" data-ring="lamp" cx="640" cy="400" r="120" opacity="0.55"/>
+      <circle class="ring" data-ring="chest" cx="1005" cy="565" r="86" opacity="0.55"/>
+      <circle class="ring" data-ring="coat" cx="100" cy="325" r="72" opacity="0.55"/>
+    </g>
+  </svg>
+
+  <!-- ======== top bar ======== -->
+  <div id="topbar">
+    <div id="title-block">
+      <h1>The Keeper's Lantern</h1>
+      <p>Mira's first night as keeper</p>
+    </div>
+    <div id="objective">Light the great lamp before the ships pass.</div>
+    <button id="mute-btn" type="button" aria-label="Toggle sound">♪</button>
+  </div>
+
+  <!-- ======== hover label ======== -->
+  <div id="hover-label" hidden></div>
+
+  <!-- ======== dialogue bar ======== -->
+  <div id="dialogue-bar">
+    <div id="speaker">Mira</div>
+    <div id="dialogue-text"></div>
+    <div id="dialogue-hint">click to continue · Tab to choose · Enter to use</div>
+  </div>
+
+  <!-- ======== inventory strip ======== -->
+  <div id="inventory-bar">
+    <div id="inventory-label">Satchel</div>
+    <div id="inventory-slots"></div>
+    <div id="moves-label"></div>
+  </div>
+
+  <div id="win-banner" hidden>
+    <div id="win-title">The light is lit.</div>
+    <div id="win-text">The ships answer, one by one, across the water.</div>
+    <button id="play-again" type="button">Keep the light burning — play again</button>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</div>
+</body>
+</html>
